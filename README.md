@@ -1,29 +1,18 @@
-# LAC 360° — proyecto inicial
+# EDUFÍSICA LAC 360° — portada institucional
 
-## Qué incluye
-- Portal público adaptable a celular.
-- Página de inicio de sesión de estudiantes.
-- Panel inicial del estudiante.
-- Archivo SQL para preparar Supabase con perfiles, grados autorizados, evaluaciones y resultados.
-- Diseño visual inicial LAC 360° en azul profundo, verde menta y naranja.
+Esta versión conserva el proyecto web inicial y actualiza la portada con la identidad gráfica LAC 360° suministrada por el docente.
 
-## Publicar en GitHub Pages
-1. Crea un repositorio público llamado `lac360`.
-2. Sube todos los archivos de esta carpeta a la raíz del repositorio.
-3. En GitHub abre Settings → Pages.
-4. En Build and deployment selecciona Deploy from a branch, `main` y `/ (root)`.
-5. Guarda y espera la URL publicada.
+## Archivos
+- `index.html`: portada y secciones públicas de referencia.
+- `styles.css`: diseño adaptable a celulares, tabletas y computadores.
+- `logo-lac360.png`: logo original suministrado para la plataforma.
+- `login.html`, `panel.html`, `app.js`: base inicial del acceso privado.
+- `supabase_schema.sql`: esquema inicial de base de datos; requiere revisión y pruebas de seguridad antes de usar con estudiantes.
 
-## Activar cuentas privadas (Supabase)
-1. Crea un proyecto en Supabase.
-2. En SQL Editor ejecuta `supabase_schema.sql`.
-3. En Authentication desactiva el registro público (Sign ups).
-4. Crea manualmente los usuarios desde Authentication → Users.
-5. Inserta su perfil correspondiente en `public.profiles`, con su grado y role `student`.
-6. Copia Project URL y anon/public key en `app.js`.
+## Importante
+Los accesos de grados, periodos y algunos módulos son todavía estructura visual. No todos están conectados a páginas o bases de datos. El inicio de sesión tampoco debe considerarse listo para estudiantes reales hasta configurar Supabase y probar las políticas RLS.
 
-## Seguridad importante
-- Nunca pongas la `service_role` key en `app.js` ni en GitHub.
-- La anon/public key puede estar en el frontend cuando Row Level Security (RLS) está correctamente configurado.
-- Antes de usar con estudiantes reales, hay que completar y probar las políticas RLS, especialmente el acceso docente y la edición de evaluaciones.
-- El panel que se entrega es una base inicial: aún no incluye creación de evaluaciones ni calificación automática.
+## Publicación
+Sube el contenido de esta carpeta a la raíz del repositorio `LAC360-`. Conserva una copia de los archivos anteriores antes de reemplazarlos. Después, activa GitHub Pages desde Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+
+No publiques claves privadas. La clave `service_role` de Supabase nunca debe incluirse en archivos del sitio.
