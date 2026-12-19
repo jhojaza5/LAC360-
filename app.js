@@ -55,8 +55,8 @@ if (loginForm) {
       window.location.href = "panel.html";
 
     } catch (error) {
-      message.textContent = error.message ||
-        "No fue posible iniciar sesión.";
+      message.textContent =
+        error.message || "No fue posible iniciar sesión.";
     }
   });
 }
@@ -66,6 +66,9 @@ const welcome = document.getElementById("student-welcome");
 
 if (welcome) {
   async function loadPanel() {
+    const teacherSection = document.getElementById("teacher-section");
+    const studentSection = document.getElementById("student-section");
+
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data.user) {
@@ -87,12 +90,109 @@ if (welcome) {
         `${profile.role === "teacher" ? "Docente" : "Estudiante"} ` +
         `${profile.grade ? "- Grado " + profile.grade : ""}`;
 
-    } catch {
+      // Mostrar únicamente la sección correspondiente al rol
+      if (profile.role === "teacher") {
+        if (teacherSection) teacherSection.hidden = false;
+        if (studentSection) studentSection.hidden = true;
+      } else {
+        if (teacherSection) teacherSection.hidden = true;
+        if (studentSection) studentSection.hidden = false;
+      }
+
+    } catch (error) {
       welcome.textContent = "No fue posible cargar tu perfil.";
+      console.error(error);
     }
   }
 
   loadPanel();
+}
+
+// REGISTRO DE ESTUDIANTES
+const createStudentForm = document.getElementById("create-student-form");
+
+if (createStudentForm) {
+  createStudentForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = document.getElementById("create-student-message");
+    const button = createStudentForm.querySelector('button[type="submit"]');
+
+    const full_name = document.getElementById("student-name").value.trim();
+    const email = document.getElementById("student-email").value.trim();
+    const password = document.getElementById("student-password").value;
+    const grade = document.getElementById("student-grade").value;
+
+    if (!full_name || !email || !password || !grade) {
+      message.textContent = "Completa todos los campos.";
+      return;
+    }
+
+    if (password.length < 8) {
+      message.textContent = "La contraseña debe tener mínimo 8 caracteres.";
+      return;
+    }
+
+    message.textContent = "Registrando estudiante...";
+    button.disabled = true;
+
+    try {
+      // Comprobar nuevamente que quien registra sea docente
+      const { data: userData, error: userError } =
+        await supabase.auth.getUser();
+
+      if (userError || !userData.user) {
+        throw new Error("La sesión ha expirado. Inicia sesión nuevamente.");
+      }
+
+      const profile = await getProfile(userData.user.id);
+
+      if (!profile.enabled || profile.role !== "teacher") {
+        throw new Error("No tienes autorización para registrar estudiantes.");
+      }
+
+      // Llamar a la función segura de Supabase
+      const { data, error } = await supabase.functions.invoke(
+        "crear-estudiante",
+        {
+          body: {
+            full_name,
+            email,
+            password,
+            grade
+          }
+        }
+      );
+
+      if (error) {
+        let details = error.message;
+
+        try {
+          const response = await error.context.json();
+          details = response.error || response.message || details;
+        } catch {}
+
+        throw new Error(details);
+      }
+
+      if (data?.error) {
+        throw new Error(data.error);
+      }
+
+      message.textContent =
+        data?.message || "Estudiante registrado correctamente.";
+
+      createStudentForm.reset();
+
+    } catch (error) {
+      message.textContent =
+        "No se pudo registrar: " + error.message;
+      console.error(error);
+
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
 
 // CERRAR SESIÓN
