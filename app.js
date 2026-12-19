@@ -1,6 +1,6 @@
 
 const SUPABASE_URL = "https://vaeqivjhryayijzscnfn.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_m5wfFcAaeXhAOOtC0oCd2w_cvUlb06F";
+const SUPABASE_ANON_KEY = "sb_publishable_m5wfFcAaeXhAOOc0F";
 
 const { createClient } = await import(
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
@@ -62,14 +62,18 @@ if (loginForm) {
   });
 }
 
-// PANEL DEL USUARIO
+// ELEMENTOS DEL PANEL
 const welcome = document.getElementById("student-welcome");
+const teacherSection = document.getElementById("teacher-section");
+const studentSection = document.getElementById("student-section");
 
+// VARIABLES DEL LISTADO
+let students = [];
+
+// PANEL DEL USUARIO
 if (welcome) {
-  async function loadPanel() {
-    const teacherSection = document.getElementById("teacher-section");
-    const studentSection = document.getElementById("student-section");
 
+  async function loadPanel() {
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data.user) {
@@ -94,6 +98,10 @@ if (welcome) {
       if (profile.role === "teacher") {
         if (teacherSection) teacherSection.hidden = false;
         if (studentSection) studentSection.hidden = true;
+
+        // Cargar listado únicamente para docentes
+        await loadStudents();
+
       } else {
         if (teacherSection) teacherSection.hidden = true;
         if (studentSection) studentSection.hidden = false;
@@ -150,7 +158,6 @@ if (createStudentForm) {
         throw new Error("No tienes autorización para registrar estudiantes.");
       }
 
-      // CONEXIÓN CON LA FUNCIÓN REAL DE SUPABASE
       const { data, error } = await supabase.functions.invoke(
         "rapid-api",
         {
@@ -183,6 +190,9 @@ if (createStudentForm) {
 
       createStudentForm.reset();
 
+      // Actualizar listado después del registro
+      await loadStudents();
+
     } catch (error) {
       message.textContent = "No se pudo registrar: " + error.message;
       console.error(error);
@@ -191,6 +201,148 @@ if (createStudentForm) {
       button.disabled = false;
     }
   });
+}
+
+// CONSULTAR ESTUDIANTES EN SUPABASE
+async function loadStudents() {
+  const tableBody = document.getElementById("students-table-body");
+  const listMessage = document.getElementById("students-list-message");
+
+  if (!tableBody) return;
+
+  tableBody.innerHTML = `
+    <tr><td colspan="4" style="padding:15px">
+      Cargando estudiantes...
+    </td></tr>
+  `;
+
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, full_name, grade, enabled")
+      .eq("role", "student")
+      .order("full_name", { ascending: true });
+
+    if (error) throw error;
+
+    students = data || [];
+
+    renderStudents();
+
+    if (listMessage) {
+      listMessage.textContent = students.length
+        ? "Listado actualizado correctamente."
+        : "Todavía no hay estudiantes registrados.";
+    }
+
+  } catch (error) {
+    tableBody.innerHTML = `
+      <tr><td colspan="4" style="padding:15px">
+        No fue posible cargar los estudiantes.
+      </td></tr>
+    `;
+
+    if (listMessage) {
+      listMessage.textContent = error.message;
+    }
+
+    console.error("Error cargando estudiantes:", error);
+  }
+}
+
+// MOSTRAR Y FILTRAR ESTUDIANTES
+function renderStudents() {
+  const tableBody = document.getElementById("students-table-body");
+  const totalElement = document.getElementById("total-students");
+  const activeElement = document.getElementById("active-students");
+
+  const searchInput = document.getElementById("student-search");
+  const gradeFilter = document.getElementById("student-filter-grade");
+
+  if (!tableBody) return;
+
+  const search = searchInput?.value.trim().toLowerCase() || "";
+  const grade = gradeFilter?.value || "";
+
+  // Totales generales
+  if (totalElement) {
+    totalElement.textContent = students.length;
+  }
+
+  if (activeElement) {
+    activeElement.textContent =
+      students.filter(student => student.enabled === true).length;
+  }
+
+  // Aplicar filtros
+  const filteredStudents = students.filter(student => {
+    const matchesName = (student.full_name || "")
+      .toLowerCase()
+      .includes(search);
+
+    const matchesGrade = !grade || student.grade === grade;
+
+    return matchesName && matchesGrade;
+  });
+
+  tableBody.replaceChildren();
+
+  if (filteredStudents.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 4;
+    cell.style.padding = "15px";
+    cell.textContent = "No se encontraron estudiantes.";
+
+    row.appendChild(cell);
+    tableBody.appendChild(row);
+    return;
+  }
+
+  filteredStudents.forEach((student, index) => {
+    const row = document.createElement("tr");
+
+    const numberCell = document.createElement("td");
+    numberCell.textContent = index + 1;
+
+    const nameCell = document.createElement("td");
+    nameCell.textContent = student.full_name || "Sin nombre";
+
+    const gradeCell = document.createElement("td");
+    gradeCell.textContent =
+      student.grade === "Primaria"
+        ? "Primaria"
+        : `Grado ${student.grade}°`;
+
+    const statusCell = document.createElement("td");
+    statusCell.textContent =
+      student.enabled ? "Habilitado" : "Deshabilitado";
+
+    row.append(numberCell, nameCell, gradeCell, statusCell);
+    tableBody.appendChild(row);
+  });
+}
+
+// BUSCADOR
+const studentSearch = document.getElementById("student-search");
+
+if (studentSearch) {
+  studentSearch.addEventListener("input", renderStudents);
+}
+
+// FILTRO POR GRADO
+const studentFilter = document.getElementById("student-filter-grade");
+
+if (studentFilter) {
+  studentFilter.addEventListener("change", renderStudents);
+}
+
+// BOTÓN ACTUALIZAR
+const refreshStudents = document.getElementById("refresh-students");
+
+if (refreshStudents) {
+  refreshStudents.addEventListener("click", loadStudents);
 }
 
 // CERRAR SESIÓN
