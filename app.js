@@ -8,6 +8,7 @@ const { createClient } = await import(
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// CONSULTAR PERFIL
 async function getProfile(userId) {
   const { data, error } = await supabase
     .from("profiles")
@@ -90,7 +91,6 @@ if (welcome) {
         `${profile.role === "teacher" ? "Docente" : "Estudiante"} ` +
         `${profile.grade ? "- Grado " + profile.grade : ""}`;
 
-      // Mostrar únicamente la sección correspondiente al rol
       if (profile.role === "teacher") {
         if (teacherSection) teacherSection.hidden = false;
         if (studentSection) studentSection.hidden = true;
@@ -137,7 +137,6 @@ if (createStudentForm) {
     button.disabled = true;
 
     try {
-      // Comprobar nuevamente que quien registra sea docente
       const { data: userData, error: userError } =
         await supabase.auth.getUser();
 
@@ -151,9 +150,9 @@ if (createStudentForm) {
         throw new Error("No tienes autorización para registrar estudiantes.");
       }
 
-      // Llamar a la función segura de Supabase
+      // CONEXIÓN CON LA FUNCIÓN REAL DE SUPABASE
       const { data, error } = await supabase.functions.invoke(
-        "crear-estudiante",
+        "rapid-api",
         {
           body: {
             full_name,
@@ -185,8 +184,7 @@ if (createStudentForm) {
       createStudentForm.reset();
 
     } catch (error) {
-      message.textContent =
-        "No se pudo registrar: " + error.message;
+      message.textContent = "No se pudo registrar: " + error.message;
       console.error(error);
 
     } finally {
