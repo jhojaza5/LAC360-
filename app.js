@@ -1,6 +1,6 @@
 // Configuración de Supabase: completa estos valores después de crear tu proyecto.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://vaeqivjhryayijzscnfn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_m5wfFcAaeXhAOOtC0oCd2w_cvUlb06F";
 
 const onLoginPage = document.getElementById("login-form");
 const message = document.getElementById("login-message");
