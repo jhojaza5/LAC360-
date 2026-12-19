@@ -23,15 +23,18 @@
   <h1>Mi aula virtual</h1>
   <p id="student-welcome">Verificando tu acceso...</p>
 
-  <!-- ADMINISTRACIÓN DEL DOCENTE -->
+  <!-- PANEL DOCENTE -->
   <section id="teacher-section" hidden>
-    <h2>Administración de estudiantes</h2>
-    <p>Registra los estudiantes que tendrán acceso al aula virtual.</p>
 
+    <h2>Administración de estudiantes</h2>
+    <p>Gestiona los estudiantes de la Institución Educativa Luis Arango Cardona.</p>
+
+    <!-- REGISTRO -->
     <article class="content-card">
       <h3>Registrar nuevo estudiante</h3>
 
       <form id="create-student-form">
+
         <label for="student-name">Nombre completo</label>
         <input id="student-name" type="text"
           placeholder="Nombre y apellidos" required>
@@ -63,10 +66,75 @@
         <p id="create-student-message" aria-live="polite"></p>
       </form>
     </article>
+
+    <!-- LISTADO -->
+    <section class="content-card" style="margin-top:25px">
+
+      <h2>Listado de estudiantes</h2>
+      <p>Consulta y organiza los estudiantes registrados en el aula virtual.</p>
+
+      <div class="cards">
+        <article class="content-card">
+          <h3 id="total-students">0</h3>
+          <p>Estudiantes registrados</p>
+        </article>
+
+        <article class="content-card">
+          <h3 id="active-students">0</h3>
+          <p>Cuentas habilitadas</p>
+        </article>
+      </div>
+
+      <label for="student-search">Buscar estudiante</label>
+      <input
+        id="student-search"
+        type="search"
+        placeholder="Escribe el nombre del estudiante..."
+      >
+
+      <label for="student-filter-grade">Filtrar por grado</label>
+      <select id="student-filter-grade">
+        <option value="">Todos los grados</option>
+        <option value="Primaria">Primaria</option>
+        <option value="6">Grado 6°</option>
+        <option value="7">Grado 7°</option>
+        <option value="8">Grado 8°</option>
+        <option value="9">Grado 9°</option>
+        <option value="10">Grado 10°</option>
+        <option value="11">Grado 11°</option>
+      </select>
+
+      <div style="overflow-x:auto; margin-top:20px">
+        <table style="width:100%; border-collapse:collapse; min-width:500px">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:12px">N.º</th>
+              <th style="text-align:left;padding:12px">Estudiante</th>
+              <th style="text-align:left;padding:12px">Grado</th>
+              <th style="text-align:left;padding:12px">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="students-table-body">
+            <tr>
+              <td colspan="4" style="padding:15px">
+                Cargando estudiantes...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="students-list-message" aria-live="polite"></p>
+
+      <button class="btn ghost" id="refresh-students" type="button">
+        Actualizar listado
+      </button>
+
+    </section>
   </section>
 
-  <!-- ESPACIO DEL ESTUDIANTE -->
-  <section id="student-section">
+  <!-- PANEL ESTUDIANTE -->
+  <section id="student-section" hidden>
     <div class="cards">
 
       <article class="content-card">
