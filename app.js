@@ -1,6 +1,6 @@
 
 const SUPABASE_URL = "https://vaeqivjhryayijzscnfn.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_m5wfFcAaeXhAOOc0F";
+const SUPABASE_ANON_KEY = "sb_publishable_m5wfFcAaeXhAOOtC0oCd2w_cvUlb06F";
 
 const { createClient } = await import(
   "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
@@ -8,7 +8,10 @@ const { createClient } = await import(
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// ==========================================
 // CONSULTAR PERFIL
+// ==========================================
+
 async function getProfile(userId) {
   const { data, error } = await supabase
     .from("profiles")
@@ -20,7 +23,10 @@ async function getProfile(userId) {
   return data;
 }
 
+// ==========================================
 // INICIO DE SESIÓN
+// ==========================================
+
 const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
@@ -58,19 +64,26 @@ if (loginForm) {
     } catch (error) {
       message.textContent =
         error.message || "No fue posible iniciar sesión.";
+
+      console.error("Error de inicio de sesión:", error);
     }
   });
 }
 
+// ==========================================
 // ELEMENTOS DEL PANEL
+// ==========================================
+
 const welcome = document.getElementById("student-welcome");
 const teacherSection = document.getElementById("teacher-section");
 const studentSection = document.getElementById("student-section");
 
-// VARIABLES DEL LISTADO
 let students = [];
 
+// ==========================================
 // PANEL DEL USUARIO
+// ==========================================
+
 if (welcome) {
 
   async function loadPanel() {
@@ -99,7 +112,6 @@ if (welcome) {
         if (teacherSection) teacherSection.hidden = false;
         if (studentSection) studentSection.hidden = true;
 
-        // Cargar listado únicamente para docentes
         await loadStudents();
 
       } else {
@@ -109,14 +121,17 @@ if (welcome) {
 
     } catch (error) {
       welcome.textContent = "No fue posible cargar tu perfil.";
-      console.error(error);
+      console.error("Error cargando el panel:", error);
     }
   }
 
   loadPanel();
 }
 
+// ==========================================
 // REGISTRO DE ESTUDIANTES
+// ==========================================
+
 const createStudentForm = document.getElementById("create-student-form");
 
 if (createStudentForm) {
@@ -190,12 +205,11 @@ if (createStudentForm) {
 
       createStudentForm.reset();
 
-      // Actualizar listado después del registro
       await loadStudents();
 
     } catch (error) {
       message.textContent = "No se pudo registrar: " + error.message;
-      console.error(error);
+      console.error("Error registrando estudiante:", error);
 
     } finally {
       button.disabled = false;
@@ -203,7 +217,10 @@ if (createStudentForm) {
   });
 }
 
-// CONSULTAR ESTUDIANTES EN SUPABASE
+// ==========================================
+// CONSULTAR ESTUDIANTES
+// ==========================================
+
 async function loadStudents() {
   const tableBody = document.getElementById("students-table-body");
   const listMessage = document.getElementById("students-list-message");
@@ -211,10 +228,16 @@ async function loadStudents() {
   if (!tableBody) return;
 
   tableBody.innerHTML = `
-    <tr><td colspan="4" style="padding:15px">
-      Cargando estudiantes...
-    </td></tr>
+    <tr>
+      <td colspan="4" style="padding:15px">
+        Consultando estudiantes...
+      </td>
+    </tr>
   `;
+
+  if (listMessage) {
+    listMessage.textContent = "";
+  }
 
   try {
     const { data, error } = await supabase
@@ -236,21 +259,29 @@ async function loadStudents() {
     }
 
   } catch (error) {
+    students = [];
+
     tableBody.innerHTML = `
-      <tr><td colspan="4" style="padding:15px">
-        No fue posible cargar los estudiantes.
-      </td></tr>
+      <tr>
+        <td colspan="4" style="padding:15px">
+          Error al consultar estudiantes.
+        </td>
+      </tr>
     `;
 
     if (listMessage) {
-      listMessage.textContent = error.message;
+      listMessage.textContent =
+        "Detalle del error: " + error.message;
     }
 
     console.error("Error cargando estudiantes:", error);
   }
 }
 
+// ==========================================
 // MOSTRAR Y FILTRAR ESTUDIANTES
+// ==========================================
+
 function renderStudents() {
   const tableBody = document.getElementById("students-table-body");
   const totalElement = document.getElementById("total-students");
@@ -264,7 +295,6 @@ function renderStudents() {
   const search = searchInput?.value.trim().toLowerCase() || "";
   const grade = gradeFilter?.value || "";
 
-  // Totales generales
   if (totalElement) {
     totalElement.textContent = students.length;
   }
@@ -274,13 +304,13 @@ function renderStudents() {
       students.filter(student => student.enabled === true).length;
   }
 
-  // Aplicar filtros
   const filteredStudents = students.filter(student => {
     const matchesName = (student.full_name || "")
       .toLowerCase()
       .includes(search);
 
-    const matchesGrade = !grade || student.grade === grade;
+    const matchesGrade =
+      !grade || String(student.grade) === String(grade);
 
     return matchesName && matchesGrade;
   });
@@ -293,7 +323,9 @@ function renderStudents() {
 
     cell.colSpan = 4;
     cell.style.padding = "15px";
-    cell.textContent = "No se encontraron estudiantes.";
+    cell.textContent = students.length
+      ? "No se encontraron estudiantes con esos filtros."
+      : "Todavía no hay estudiantes registrados.";
 
     row.appendChild(cell);
     tableBody.appendChild(row);
@@ -324,28 +356,40 @@ function renderStudents() {
   });
 }
 
+// ==========================================
 // BUSCADOR
+// ==========================================
+
 const studentSearch = document.getElementById("student-search");
 
 if (studentSearch) {
   studentSearch.addEventListener("input", renderStudents);
 }
 
+// ==========================================
 // FILTRO POR GRADO
+// ==========================================
+
 const studentFilter = document.getElementById("student-filter-grade");
 
 if (studentFilter) {
   studentFilter.addEventListener("change", renderStudents);
 }
 
-// BOTÓN ACTUALIZAR
+// ==========================================
+// ACTUALIZAR LISTADO
+// ==========================================
+
 const refreshStudents = document.getElementById("refresh-students");
 
 if (refreshStudents) {
   refreshStudents.addEventListener("click", loadStudents);
 }
 
+// ==========================================
 // CERRAR SESIÓN
+// ==========================================
+
 const logout = document.getElementById("logout");
 
 if (logout) {
