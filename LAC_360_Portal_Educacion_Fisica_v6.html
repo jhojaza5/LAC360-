@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Espacio educativo de Educación Física: juegos motrices, planificación, recursos didácticos y actividad física saludable.">
+<meta name="theme-color" content="#0a1d3f">
+<title>LAC 360° | Educación Física</title>
+<style>
+:root{--ink:#14233f;--green:#102b55;--green2:#1264c8;--lime:#ffd43b;--cream:#f5f7fb;--muted:#65718a;--orange:#ffd43b;--line:#dce3ef;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1140px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(10,29,63,.97);backdrop-filter:blur(12px);color:white;border-bottom:1px solid #ffffff1c}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#102b55;display:grid;place-items:center;font-size:22px}.brand small{display:block;color:#b9c9c1;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700}
+nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:650;color:#e3eee8}nav a:hover{color:var(--lime)}.nav-cta{background:var(--lime);color:#102b55;padding:11px 16px;border-radius:999px}
+.menu-btn{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:10px;padding:8px 11px}
+.hero{background:radial-gradient(circle at 80% 18%,#1769c9 0,transparent 30%),linear-gradient(125deg,#091a3a 0%,#103b78 62%,#1264c8 100%);color:white;overflow:hidden;position:relative}
+.hero-grid{min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:76px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:2px;background:var(--lime)}
+h1{font-size:clamp(43px,6vw,76px);line-height:1.02;letter-spacing:-3.5px;margin:20px 0 22px;max-width:680px}.hero h1 span{color:var(--lime)}.hero p{max-width:550px;color:#d4e2db;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--lime);color:#102b55}.btn-outline{border-color:#ffffff70;color:white}
+.hero-art{min-height:390px;position:relative;display:grid;place-items:center}.orbit{width:min(390px,80vw);aspect-ratio:1;border:1px solid #ffffff35;border-radius:50%;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #ffffff45;border-radius:50%;inset:35px}.orbit:after{inset:75px;border-style:solid}
+.ball{width:170px;height:170px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--green);font-size:82px;box-shadow:0 20px 70px #071b1570;z-index:2}
+.float{position:absolute;background:white;color:var(--green);padding:12px 16px;border-radius:15px;box-shadow:0 12px 35px #071b1540;font-weight:800;font-size:13px}.f1{top:40px;right:0}.f2{bottom:45px;left:0}.f3{bottom:10px;right:25px;background:var(--orange);color:#32180f}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff25;border-top:1px solid #ffffff25}.stat{padding:20px 10px;text-align:center}.stat strong{display:block;font-size:24px;color:var(--lime)}.stat span{font-size:11px;color:#d2e2da;letter-spacing:1px;text-transform:uppercase}
+section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.kicker{color:var(--green2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.section-head h2{font-size:clamp(30px,4vw,45px);letter-spacing:-1.8px;line-height:1.1;margin:8px 0 0}.section-head p{color:var(--muted);max-width:430px;margin:0}
+.profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}.profile-card{background:var(--green);color:white;border-radius:25px;padding:30px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.profile-card:after{content:"EF";position:absolute;right:-7px;bottom:-60px;font-size:190px;font-weight:950;color:#ffffff0c}.avatar{width:74px;height:74px;border-radius:22px;background:var(--lime);display:grid;place-items:center;font-size:35px;color:var(--green)}.profile-card h3{font-size:25px;margin:20px 0 4px}.profile-card p{color:#c8d9d0;margin:0}.tag{display:inline-block;background:#ffffff18;border:1px solid #ffffff25;padding:7px 11px;border-radius:30px;font-size:11px;margin-top:20px}
+.profile-copy h3{font-size:25px;line-height:1.2;letter-spacing:-.7px}.profile-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.check{background:white;border:1px solid var(--line);padding:13px;border-radius:13px;font-size:13px;font-weight:700}.check b{color:var(--green2);margin-right:7px}
+.games{background:#eef2f8}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}.filter{border:1px solid var(--line);background:white;color:var(--muted);padding:9px 15px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}.filter.active,.filter:hover{background:var(--green);border-color:var(--green);color:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.game-card,.resource-card{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s}.game-card:hover,.resource-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #163b2812}.card-top{height:125px;padding:20px;display:flex;align-items:end;justify-content:space-between;background:linear-gradient(135deg,#dceaff,#9cc8ff)}.game-card:nth-child(3n+2) .card-top{background:linear-gradient(135deg,#fff0b3,#ffd43b)}.game-card:nth-child(3n) .card-top{background:linear-gradient(135deg,#d8e5ff,#9bb8f0)}.emoji{font-size:45px}.level{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;background:#ffffffbd;padding:7px 10px;border-radius:30px}.card-body{padding:20px}.card-body h3{margin:0 0 7px;font-size:19px}.card-body p{margin:0;color:var(--muted);font-size:13px}.meta{display:flex;gap:13px;margin-top:17px;color:var(--green2);font-size:11px;font-weight:800}
+.planning-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}.plan-intro{background:var(--green);color:white;border-radius:22px;padding:30px}.plan-intro h3{font-size:27px;line-height:1.15;margin:10px 0}.plan-intro p{color:#c9d9d1;font-size:14px}.plan-intro .btn{margin-top:15px}.accordion{display:grid;gap:10px}.acc-item{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.acc-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:17px 19px;background:white;border:0;font-weight:850;color:var(--ink);cursor:pointer}.acc-trigger span:last-child{color:var(--green2);font-size:20px}.acc-content{display:none;padding:0 19px 18px;color:var(--muted);font-size:13px}.acc-item.open .acc-content{display:block}.acc-item.open .acc-trigger{color:var(--green2)}
+.resources{background:#eef2f8}.resource-card{padding:23px}.resource-icon{width:47px;height:47px;border-radius:14px;background:#e5efff;display:grid;place-items:center;font-size:23px;margin-bottom:18px}.resource-card h3{margin:0 0 7px}.resource-card p{color:var(--muted);font-size:13px;margin:0 0 16px}.resource-card a{color:var(--green2);font-size:12px;font-weight:900}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px}.contact-info{background:var(--green);color:white;padding:30px;border-radius:22px}.contact-info h3{font-size:27px;line-height:1.15}.contact-info p{color:#c9d9d1}.contact-line{padding:13px 0;border-top:1px solid #ffffff25;font-size:13px;color:#e1ece6}.contact-form{display:grid;gap:13px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:800}.field input,.field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #1264c818}.field textarea{min-height:120px;resize:vertical}.form-note{font-size:11px;color:var(--muted)}
+footer{background:#0a1d3f;color:#c8d8d0;padding:25px 0;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-row strong{color:white}
+@media(max-width:850px){nav{gap:13px;font-size:11px}.hero-grid{grid-template-columns:1fr;min-height:auto;padding:65px 0 35px}.hero-art{min-height:330px}.profile{grid-template-columns:1fr 1fr;gap:25px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.nav{height:67px}.menu-btn{display:block}nav{display:none;position:absolute;top:67px;left:0;right:0;background:#0a1d3f;padding:18px 5%;flex-direction:column;align-items:stretch;border-top:1px solid #ffffff20}nav.open{display:flex}nav a{padding:9px 0;font-size:14px}.nav-cta{text-align:center}.hero-grid{padding-top:52px}h1{letter-spacing:-2.2px}.hero p{font-size:15px}.hero-art{min-height:290px}.orbit{width:270px}.ball{width:125px;height:125px;font-size:60px}.float{font-size:11px;padding:9px 11px}.f1{top:20px}.f2{bottom:28px}.f3{bottom:0}.stats{grid-template-columns:repeat(3,1fr)}.stat strong{font-size:20px}.stat span{font-size:9px}section{padding:62px 0}.section-head{display:block}.section-head p{margin-top:12px}.profile,.planning-grid,.contact-grid{grid-template-columns:1fr}.profile-card{min-height:290px}.checks{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card-top{height:110px}.planning-grid{gap:20px}}
+
+.curriculum{background:#fff}
+.grade-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.grade-tab{border:1px solid var(--line);background:#f7f9fd;color:var(--ink);padding:10px 14px;border-radius:11px;font-size:12px;font-weight:850;cursor:pointer}
+.grade-tab.active,.grade-tab:hover{background:var(--green);border-color:var(--green);color:white}
+.grade-panel{background:#f5f7fb;border:1px solid var(--line);border-radius:20px;padding:25px}
+.grade-panel-head{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:20px}
+.grade-panel h3{font-size:25px;line-height:1.15;margin:0 0 6px}
+.grade-panel p{color:var(--muted);margin:0;font-size:13px}
+.grade-pill{background:#ffed9c;color:#102b55;padding:8px 12px;border-radius:30px;font-size:10px;font-weight:900;white-space:nowrap}
+.period-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.period{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.period small{color:var(--green2);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.period h4{margin:7px 0;font-size:15px}
+.period p{font-size:12px;line-height:1.5}
+.curriculum-note{margin-top:14px;color:var(--muted);font-size:11px}
+@media(max-width:700px){.period-grid{grid-template-columns:1fr 1fr}.grade-panel-head{display:block}.grade-pill{display:inline-block;margin-top:12px}}
+@media(max-width:420px){.period-grid{grid-template-columns:1fr}}
+
+
+.student-access{background:#0a1d3f;color:#fff}
+.student-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px}
+.access-card,.student-card{background:#fff;color:var(--ink);border-radius:20px;padding:25px}
+.access-card h3,.student-card h3{margin:5px 0 8px;font-size:23px}
+.access-card p,.student-card p{color:var(--muted);font-size:13px}
+.access-fields{display:grid;gap:12px;margin-top:18px}
+.access-fields label{font-size:12px;font-weight:800;display:grid;gap:5px}
+.access-fields input,.access-fields select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.access-hint{font-size:11px;color:#d4e1f5;margin-top:14px}
+.student-card{background:#f5f7fb}
+.student-welcome{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.student-badge{background:#ffed9c;color:#102b55;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900}
+.student-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.student-action{border:1px solid var(--line);background:white;border-radius:13px;padding:15px;text-align:left;cursor:pointer}
+.student-action strong{display:block;margin:6px 0 3px}.student-action small{color:var(--muted)}
+.quiz-box{display:none;margin-top:16px;padding:17px;background:white;border:1px solid var(--line);border-radius:14px}
+.quiz-box.show{display:block}.quiz-options{display:grid;gap:8px;margin:13px 0}
+.quiz-option{padding:10px;border:1px solid var(--line);border-radius:10px;display:flex;gap:9px;align-items:center;font-size:13px}
+.quiz-result{margin-top:12px;padding:12px;border-radius:10px;background:#e6f4eb;color:#155b37;font-weight:800;font-size:13px;display:none}
+.login-error{display:none;color:#b42318;font-size:12px;font-weight:700}
+.logout-btn{border:1px solid var(--line);border-radius:9px;background:white;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer}
+@media(max-width:760px){.student-layout{grid-template-columns:1fr}.student-actions{grid-template-columns:1fr 1fr}}
+
+
+.teacher-panel{background:#eef2f8}
+.admin-shell{display:grid;grid-template-columns:260px 1fr;gap:18px}
+.admin-side{background:#0a1d3f;color:#fff;padding:22px;border-radius:18px}
+.admin-side h3{margin:0 0 5px}.admin-side p{color:#cbd8ee;font-size:12px;margin:0 0 18px}
+.admin-nav{display:grid;gap:7px}.admin-nav button{border:0;text-align:left;background:#ffffff12;color:white;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:700;font-size:12px}
+.admin-nav button.active,.admin-nav button:hover{background:#ffd43b;color:#102b55}
+.admin-main{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.admin-top h3{margin:0;font-size:23px}.admin-top p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-form label{font-size:12px;font-weight:800;display:grid;gap:5px}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.admin-form .full{grid-column:1/-1}
+.admin-list{display:grid;gap:9px;margin-top:17px}
+.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:12px}
+.admin-row strong{font-size:13px;display:block}.admin-row small{font-size:11px;color:var(--muted)}
+.admin-row button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:11px;font-weight:800}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.admin-stat{background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:14px}
+.admin-stat strong{display:block;font-size:22px;color:var(--green2)}.admin-stat span{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase}
+.admin-login{max-width:440px;margin:auto;background:white;border:1px solid var(--line);padding:24px;border-radius:18px}
+.admin-login label{font-size:12px;font-weight:800;display:grid;gap:6px;margin:12px 0}
+.admin-login input{padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.admin-msg{font-size:12px;color:#9b2c2c;margin-top:10px;display:none}
+.admin-section{display:none}.admin-section.active{display:block}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
+.admin-table th,.admin-table td{border-bottom:1px solid var(--line);padding:9px;text-align:left}
+.admin-table th{color:var(--muted);font-size:10px;text-transform:uppercase}
+@media(max-width:760px){.admin-shell{grid-template-columns:1fr}.admin-nav{grid-template-columns:1fr 1fr}.admin-form{grid-template-columns:1fr}.admin-form .full{grid-column:auto}.admin-stats{grid-template-columns:1fr 1fr}.admin-main{padding:15px}}
+
+
+.backend-status{display:flex;gap:10px;align-items:flex-start;background:#fff8df;border:1px solid #f0d77a;color:#654d00;padding:13px 15px;border-radius:12px;font-size:12px;margin:0 0 16px}
+.backend-config{background:#f5f7fb;border:1px solid var(--line);padding:17px;border-radius:13px;margin-top:16px}
+.backend-config h4{margin:0 0 6px}.backend-config p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.backend-config code{font-size:11px;overflow-wrap:anywhere}
+.config-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.config-fields label{font-size:11px;font-weight:800;display:grid;gap:5px}
+.config-fields input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
+.backend-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.backend-help{font-size:11px;color:var(--muted);margin-top:9px}
+@media(max-width:700px){.config-fields{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#inicio"><span class="brand-mark">↗</span><span>LAC 360º<small>Formación en Movimiento</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <nav id="mainNav"><a href="#perfil">Perfil docente</a><a href="#juegos">Juegos motrices</a><a href="#planificaciones">Planificaciones</a><a href="#grados">Por grados</a><a href="#aula">Aula virtual</a><a href="#docente">Docente</a><a href="#recursos">Recursos</a><a class="nav-cta" href="#contacto">Contacto ↗</a></nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap hero-grid">
+  <div><div class="eyebrow">LAC 360º · Formación en Movimiento</div><h1>La educación física <span>educa.</span></h1><p>Un espacio para explorar, enseñar y aprender a través del cuerpo. Encuentra propuestas prácticas para desarrollar habilidades motrices, hábitos saludables y trabajo en equipo.</p><div class="actions"><a class="btn btn-primary" href="#juegos">Explorar actividades ↗</a><a class="btn btn-outline" href="#planificaciones">Ver planificaciones</a></div></div>
+  <div class="hero-art"><div class="orbit"><div class="ball">🏃</div><div class="float f1">⚡ Actívate</div><div class="float f2">🤝 Aprende en equipo</div><div class="float f3">🎯 Muévete mejor</div></div></div>
+ </div>
+ <div class="wrap stats"><div class="stat"><strong>4</strong><span>Dimensiones de aprendizaje</span></div><div class="stat"><strong>100%</strong><span>Participación activa</span></div><div class="stat"><strong>∞</strong><span>Formas de aprender</span></div></div>
+</section>
+<section id="perfil"><div class="wrap profile">
+ <div class="profile-card"><div><div class="avatar">🏅</div><h3>Docente de Educación Física</h3><p>Enseñar, orientar y motivar a través del movimiento.</p></div><div><span class="tag">Institución Educativa Luis Arango Cardona · La Tebaida, Quindío</span></div></div>
+ <div class="profile-copy"><div class="kicker">Perfil docente</div><h3>Formar personas activas, autónomas y capaces de trabajar en equipo.</h3><p>La Educación Física es mucho más que practicar un deporte: es una oportunidad para fortalecer las capacidades motrices, reconocer el cuerpo, convivir y construir hábitos de vida saludable.</p><p>Este espacio reúne experiencias y materiales para acompañar los procesos de enseñanza y aprendizaje desde una perspectiva participativa e incluyente.</p><div class="checks"><div class="check"><b>✓</b> Desarrollo motriz</div><div class="check"><b>✓</b> Vida saludable</div><div class="check"><b>✓</b> Juego y recreación</div><div class="check"><b>✓</b> Convivencia</div></div></div>
+</div></section>
+<section class="games" id="juegos"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Aprender jugando</div><h2>Juegos motrices</h2></div><p>Actividades sencillas y adaptables para activar el cuerpo, resolver retos y desarrollar habilidades en grupo.</p></div>
+ <div class="filters" role="group" aria-label="Filtrar juegos"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="coordinacion">Coordinación</button><button class="filter" data-filter="velocidad">Velocidad</button><button class="filter" data-filter="equipo">Trabajo en equipo</button></div>
+ <div class="cards" id="gameCards">
+  <article class="game-card" data-category="coordinacion"><div class="card-top"><span class="emoji">🟠</span><span class="level">Coordinación</span></div><div class="card-body"><h3>El circuito de retos</h3><p>Superar estaciones con saltos, desplazamientos, equilibrio y manipulación de objetos.</p><div class="meta"><span>◷ 10–15 min</span><span>◉ Individual / grupos</span></div></div></article>
+  <article class="game-card" data-category="velocidad"><div class="card-top"><span class="emoji">🏃</span><span class="level">Velocidad</span></div><div class="card-body"><h3>Relevos de colores</h3><p>Responder a señales de color y completar recorridos cortos con cambios de dirección.</p><div class="meta"><span>◷ 8–12 min</span><span>◉ Equipos</span></div></div></article>
+  <article class="game-card" data-category="equipo"><div class="card-top"><span class="emoji">🤝</span><span class="level">Cooperación</span></div><div class="card-body"><h3>La isla compartida</h3><p>Resolver un desafío grupal trasladándose por zonas delimitadas sin dejar a nadie atrás.</p><div class="meta"><span>◷ 10 min</span><span>◉ Grupos</span></div></div></article>
+  <article class="game-card" data-category="coordinacion"><div class="card-top"><span class="emoji">🎾</span><span class="level">Manipulación</span></div><div class="card-body"><h3>Pelota viajera</h3><p>Pasar, lanzar y recibir diferentes objetos variando distancias, trayectorias y consignas.</p><div class="meta"><span>◷ 10 min</span><span>◉ Parejas</span></div></div></article>
+  <article class="game-card" data-category="velocidad"><div class="card-top"><span class="emoji">🚦</span><span class="level">Reacción</span></div><div class="card-body"><h3>Semáforo motriz</h3><p>Combinar desplazamientos y acciones corporales según señales visuales o auditivas.</p><div class="meta"><span>◷ 5–8 min</span><span>◉ Grupo completo</span></div></div></article>
+  <article class="game-card" data-category="equipo"><div class="card-top"><span class="emoji">🏐</span><span class="level">Cooperación</span></div><div class="card-body"><h3>Reto de pases</h3><p>Conservar el balón en equipo, comunicarse y buscar espacios para completar una secuencia.</p><div class="meta"><span>◷ 10–15 min</span><span>◉ Equipos</span></div></div></article>
+ </div>
+</div></section>
+<section id="planificaciones"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Organiza tu enseñanza</div><h2>Planificaciones</h2></div><p>Una estructura flexible para orientar las clases y ajustar las actividades a las características del grupo.</p></div>
+ <div class="planning-grid"><div class="plan-intro"><div class="eyebrow">De la intención a la acción</div><h3>Clases con propósito, movimiento y reflexión.</h3><p>Planea a partir de objetivos claros, experiencias motrices significativas y evaluación formativa. Adapta cada propuesta al grado, los recursos y el espacio disponible.</p><a class="btn btn-primary" href="#contacto">Solicitar una planeación ↗</a></div>
+ <div class="accordion">
+  <div class="acc-item open"><button class="acc-trigger" aria-expanded="true"><span>01 · Inicio y activación</span><span>−</span></button><div class="acc-content">Saludo, propósito de la clase, acuerdos de convivencia, movilidad articular y activación progresiva.</div></div>
+  <div class="acc-item"><button class="acc-trigger" aria-expanded="false"><span>02 · Desarrollo motriz</span><span>+</span></button><div class="acc-content">Exploración de habilidades, tareas individuales y grupales, retos progresivos y aplicación en situaciones de juego.</div></div>
+  <div class="acc-item"><button class="acc-trigger" aria-expanded="false"><span>03 · Vuelta a la calma</span><span>+</span></button><div class="acc-content">Disminución gradual de la intensidad, respiración, recuperación y reconocimiento de las sensaciones corporales.</div></div>
+  <div class="acc-item"><button class="acc-trigger" aria-expanded="false"><span>04 · Evaluación y reflexión</span><span>+</span></button><div class="acc-content">Retroalimentación sobre el desempeño motriz, la participación, el trabajo colaborativo y los aprendizajes de la sesión.</div></div>
+ </div></div>
+</div></section>
+
+<section class="curriculum" id="grados"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Ruta de aprendizaje LAC 360°</div><h2>Explora por grados</h2></div><p>Consulta una ruta organizada por niveles y periodos. Selecciona el grado para visualizar sus ejes de trabajo.</p></div>
+ <div class="grade-tabs" id="gradeTabs" role="group" aria-label="Seleccionar grado">
+  <button class="grade-tab" data-grade="transicion">Transición</button>
+  <button class="grade-tab" data-grade="1">1.º</button><button class="grade-tab" data-grade="2">2.º</button><button class="grade-tab" data-grade="3">3.º</button><button class="grade-tab" data-grade="4">4.º</button><button class="grade-tab" data-grade="5">5.º</button>
+  <button class="grade-tab active" data-grade="6">6.º</button><button class="grade-tab" data-grade="7">7.º</button><button class="grade-tab" data-grade="8">8.º</button><button class="grade-tab" data-grade="9">9.º</button><button class="grade-tab" data-grade="10">10.º</button><button class="grade-tab" data-grade="11">11.º</button>
+ </div>
+ <div class="grade-panel" aria-live="polite">
+  <div class="grade-panel-head"><div><h3 id="gradeTitle">Grado 6.º</h3><p id="gradeDescription">Desarrollo de habilidades motrices básicas, conciencia corporal y fundamentos deportivos.</p></div><span class="grade-pill">4 PERIODOS ACADÉMICOS</span></div>
+  <div class="period-grid" id="periodGrid">
+   <article class="period"><small>Periodo 1</small><h4>El calentamiento</h4><p>Calentamiento corporal, movilidad articular y activación corporal.</p></article>
+   <article class="period"><small>Periodo 2</small><h4>Resistencia aeróbica</h4><p>Test de Navette y reconocimiento de la capacidad aeróbica.</p></article>
+   <article class="period"><small>Periodo 3</small><h4>Manipulación motriz</h4><p>Manipulación aplicada en situaciones motrices.</p></article>
+   <article class="period"><small>Periodo 4</small><h4>Iniciación al ajedrez</h4><p>Generalidades, tablero, piezas y reglas básicas.</p></article>
+  </div>
+  <div class="curriculum-note">Los contenidos se pueden ajustar de acuerdo con el Plan de Área institucional, los recursos disponibles y las necesidades de cada grupo.</div>
+ </div>
+</div></section>
+
+<section class="resources" id="recursos"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Material para enseñar</div><h2>Recursos didácticos</h2></div><p>Ideas y herramientas para enriquecer las clases, facilitar la evaluación y promover el aprendizaje autónomo.</p></div>
+ <div class="cards">
+  <article class="resource-card"><div class="resource-icon">📋</div><h3>Guías de aprendizaje</h3><p>Lecturas breves, actividades, preguntas y retos para trabajar antes, durante o después de la práctica.</p><a href="#contacto">Consultar material ↗</a></article>
+  <article class="resource-card"><div class="resource-icon">📊</div><h3>Evaluación formativa</h3><p>Listas de cotejo, rúbricas y registros para observar avances motrices, actitudinales y conceptuales.</p><a href="#contacto">Solicitar instrumentos ↗</a></article>
+  <article class="resource-card"><div class="resource-icon">♟️</div><h3>Deporte y recreación</h3><p>Propuestas para iniciación deportiva, juegos predeportivos, recreación y aprovechamiento del tiempo libre.</p><a href="#contacto">Explorar propuestas ↗</a></article>
+ </div>
+</div></section>
+
+<section class="student-access" id="aula"><div class="wrap">
+ <div class="section-head"><div><div class="kicker" style="color:#ffd43b">Aula virtual LAC 360°</div><h2 style="color:#fff">Acceso de estudiantes</h2></div><p style="color:#d4e1f5">Ingresa tus datos para consultar actividades y realizar evaluaciones de Educación Física.</p></div>
+ <div class="student-layout">
+  <div class="access-card" id="loginCard"><div class="kicker">Ingreso al portal</div><h3>¡Bienvenido!</h3><p>Escribe tus datos para entrar al aula.</p>
+   <form class="access-fields" id="studentLogin">
+    <label>Nombre y apellido<input id="studentName" required placeholder="Ej. Juan Pérez"></label>
+    <label>Grado<select id="studentGrade" required><option value="">Selecciona tu grado</option><option>6.º</option><option>7.º</option><option>8.º</option><option>9.º</option><option>10.º</option><option>11.º</option></select></label>
+    <label>Código de acceso<input id="studentCode" required autocomplete="off" placeholder="Código entregado por el docente"></label>
+    <div class="login-error" id="loginError">Revisa tus datos o el código de acceso.</div>
+    <button class="btn btn-primary" type="submit">Ingresar al aula ↗</button>
+   </form><div class="access-hint">El código definitivo debe ser configurado y compartido por el docente.</div>
+  </div>
+  <div class="student-card" id="studentDashboard"><div class="student-welcome"><div><div class="kicker">Espacio del estudiante</div><h3 id="welcomeTitle">Tu aula de Educación Física</h3><p id="welcomeText">Inicia sesión para ver las actividades disponibles.</p></div><span class="student-badge" id="gradeBadge">LAC 360°</span></div>
+   <div class="student-actions">
+    <button class="student-action" type="button" id="openQuiz">📝<strong>Evaluación de prueba</strong><small>Calentamiento · 3 preguntas</small></button>
+    <button class="student-action" type="button" id="openGuide">📚<strong>Guías y actividades</strong><small>Consulta contenidos por grado</small></button>
+   </div>
+   <div class="quiz-box" id="quizBox"><div class="kicker">Evaluación demostrativa</div><h3>El calentamiento</h3><p>Responde las tres preguntas y revisa tu resultado.</p>
+    <form id="quizForm">
+     <p><strong>1.</strong> ¿Cuál es el objetivo principal del calentamiento?</p>
+     <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q1" value="a" required> Fatigar los músculos.</label><label class="quiz-option"><input type="radio" name="q1" value="b"> Preparar el organismo para el ejercicio.</label><label class="quiz-option"><input type="radio" name="q1" value="c"> Evitar el movimiento.</label></div>
+     <p><strong>2.</strong> ¿Qué se realiza durante la movilidad articular?</p>
+     <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q2" value="a" required> Movimientos controlados de las articulaciones.</label><label class="quiz-option"><input type="radio" name="q2" value="b"> Competencias de velocidad máxima.</label><label class="quiz-option"><input type="radio" name="q2" value="c"> Reposo total.</label></div>
+     <p><strong>3.</strong> ¿Cómo debe ser la activación inicial?</p>
+     <div class="quiz-options"><label class="quiz-option"><input type="radio" name="q3" value="a" required> Súbita y máxima.</label><label class="quiz-option"><input type="radio" name="q3" value="b"> Progresiva y adaptada.</label><label class="quiz-option"><input type="radio" name="q3" value="c"> Sin tener en cuenta la actividad.</label></div>
+     <button class="btn btn-primary" type="submit">Calificar respuestas</button>
+    </form><div class="quiz-result" id="quizResult" role="status"></div>
+   </div>
+   <div class="quiz-box" id="guideBox"><strong>Consulta los contenidos de tu grado</strong><p>Utiliza la sección “Explora por grados” para revisar temas y periodos académicos.</p><a class="btn btn-primary" href="#grados">Ir a contenidos ↗</a></div>
+  </div>
+ </div>
+</div></section>
+
+
+<section class="teacher-panel" id="docente"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Administración académica</div><h2>Panel del docente</h2></div><p>Administra evaluaciones y revisa los registros de prueba desde este espacio.</p></div>
+ <div class="admin-login" id="adminLogin">
+  <div class="kicker">Acceso docente · demostración</div><h3>Ingreso de administración</h3>
+  <p style="color:var(--muted);font-size:13px">Acceso local de demostración. Antes de publicar con datos reales debe conectarse a autenticación segura y base de datos.</p>
+  <label>Clave docente<input id="teacherPassword" type="password" placeholder="Clave de demostración"></label>
+  <button class="btn btn-primary" id="teacherEnter" type="button">Entrar al panel</button>
+  <div class="admin-msg" id="adminLoginMsg">Clave incorrecta.</div>
+ </div>
+ <div class="admin-shell" id="adminShell" style="display:none">
+  <aside class="admin-side"><h3>LAC 360°</h3><p>Panel de gestión docente</p><div class="admin-nav">
+   <button class="active" data-admin="overview">Resumen</button><button data-admin="assessments">Evaluaciones</button><button data-admin="questions">Banco de preguntas</button><button data-admin="results">Resultados</button>
+  </div><button id="adminLogout" class="logout-btn" style="margin-top:18px">Cerrar panel</button></aside>
+  <div class="admin-main">
+   <div class="admin-section active" id="admin-overview"><div class="admin-top"><div><h3>Resumen académico</h3><p>Información almacenada en este navegador.</p></div></div>
+    <div class="admin-stats"><div class="admin-stat"><strong id="statAssessments">0</strong><span>Evaluaciones</span></div><div class="admin-stat"><strong id="statQuestions">0</strong><span>Preguntas</span></div><div class="admin-stat"><strong id="statResults">0</strong><span>Resultados</span></div></div>
+    
+<p style="font-size:13px;color:var(--muted)">Crea evaluaciones, administra preguntas y registra resultados. Para sincronizar la información entre dispositivos, configura la conexión con Supabase.</p>
+<div class="backend-status" id="backendStatus"><strong>●</strong><span id="backendStatusText">Base de datos todavía no conectada. Los datos actuales se guardan localmente en este navegador.</span></div>
+<div class="backend-config">
+ <h4>Conectar base de datos Supabase</h4>
+ <p>Necesitarás la URL del proyecto y la clave pública (anon/publishable). Nunca pegues aquí la service_role key ni una contraseña privada.</p>
+ <div class="config-fields">
+  <label>Project URL<input id="supabaseUrl" placeholder="https://tu-proyecto.supabase.co" autocomplete="off"></label>
+  <label>Publishable / anon key<input id="supabaseAnonKey" placeholder="sb_publishable_... o anon key" autocomplete="off"></label>
+ </div>
+ <div class="backend-actions"><button class="btn btn-primary" id="saveBackendConfig" type="button">Guardar configuración</button><button class="btn btn-outline" style="color:var(--green);border-color:var(--line)" id="testBackend" type="button">Probar conexión</button></div>
+ <div class="backend-help" id="backendHelp">La configuración queda en este navegador. Para una conexión real también se deben crear las tablas y políticas de seguridad (RLS) indicadas en la guía de instalación.</div>
+</div>
+
+   </div>
+   <div class="admin-section" id="admin-assessments"><div class="admin-top"><div><h3>Crear evaluación</h3><p>Organiza las pruebas por grado y periodo.</p></div></div>
+    <form id="assessmentForm" class="admin-form">
+     <label>Nombre de la evaluación<input id="assessmentName" required placeholder="Ej. Evaluación del calentamiento"></label>
+     <label>Grado<select id="assessmentGrade"><option>6.º</option><option>7.º</option><option>8.º</option><option>9.º</option><option>10.º</option><option>11.º</option></select></label>
+     <label>Periodo<select id="assessmentPeriod"><option>Periodo 1</option><option>Periodo 2</option><option>Periodo 3</option><option>Periodo 4</option></select></label>
+     <label>Tiempo (minutos)<input id="assessmentTime" type="number" min="1" max="180" value="20"></label>
+     <button class="btn btn-primary full" type="submit">Guardar evaluación</button>
+    </form><div class="admin-list" id="assessmentList"></div>
+   </div>
+   <div class="admin-section" id="admin-questions"><div class="admin-top"><div><h3>Banco de preguntas</h3><p>Agrega preguntas de selección múltiple.</p></div></div>
+    <form id="questionForm" class="admin-form">
+     <label class="full">Pregunta<input id="questionText" required placeholder="Escribe la pregunta"></label>
+     <label>Opción A<input id="optionA" required></label><label>Opción B<input id="optionB" required></label>
+     <label>Opción C<input id="optionC" required></label><label>Opción D<input id="optionD" required></label>
+     <label>Respuesta correcta<select id="correctOption"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></label>
+     <label>Grado<select id="questionGrade"><option>6.º</option><option>7.º</option><option>8.º</option><option>9.º</option><option>10.º</option><option>11.º</option></select></label>
+     <button class="btn btn-primary full" type="submit">Agregar pregunta</button>
+    </form><div class="admin-list" id="questionList"></div>
+   </div>
+   <div class="admin-section" id="admin-results"><div class="admin-top"><div><h3>Resultados</h3><p>Registra notas y exporta el listado en CSV para Excel.</p></div><button class="btn btn-primary" id="exportResults" type="button">Exportar Excel (CSV)</button></div>
+    <form id="resultForm" class="admin-form">
+     <label>Estudiante<input id="resultStudent" required placeholder="Nombre y apellido"></label>
+     <label>Grado<select id="resultGrade"><option>6.º</option><option>7.º</option><option>8.º</option><option>9.º</option><option>10.º</option><option>11.º</option></select></label>
+     <label>Evaluación<input id="resultAssessment" required placeholder="Nombre de la evaluación"></label>
+     <label>Nota (1,0 a 5,0)<input id="resultScore" required type="number" min="1" max="5" step="0.1"></label>
+     <button class="btn btn-primary full" type="submit">Registrar resultado</button>
+    </form><div id="resultsList"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+ <div class="section-head"><div><div class="kicker">Conversemos</div><h2>Contacto</h2></div><p>¿Buscas una actividad, una planeación o un recurso para tus clases? Envíame un mensaje.</p></div>
+ <div class="contact-grid"><div class="contact-info"><div class="eyebrow">Educación Física</div><h3>Formación en movimiento: aprender, participar y crecer.</h3><p>Este espacio está abierto al intercambio de experiencias pedagógicas, actividades y recursos educativos.</p><div class="contact-line">📍 La Tebaida, Quindío · Colombia</div><div class="contact-line">✉️ Completa el formulario para preparar tu mensaje</div></div>
+ <form class="contact-form" id="contactForm"><div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" placeholder="Tu nombre" required></div><div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" placeholder="nombre@correo.com" required></div><div class="field"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" placeholder="Cuéntame qué recurso o información necesitas..." required></textarea></div><button class="btn btn-primary" type="submit">Preparar mensaje ↗</button><div class="form-note" id="formNote">El formulario abrirá tu aplicación de correo. Configura el correo de destino antes de publicar la página.</div></form>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> <strong>LAC 360º</strong> · Educación Física</span><span>LAC 360º · Formación en Movimiento</span></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.game-card').forEach(card=>card.hidden=btn.dataset.filter!=='todos'&&card.dataset.category!==btn.dataset.filter);
+}));
+document.querySelectorAll('.acc-trigger').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=btn.parentElement,open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.querySelector('span:last-child').textContent=open?'−':'+';
+}));
+
+const gradeData = {
+ transicion:{title:'Transición',description:'Exploración del cuerpo, el movimiento, el juego y la interacción con los demás.',periods:[
+  ['Periodo 1','Mi cuerpo','Reconocimiento corporal, esquema corporal y exploración de movimientos.'],
+  ['Periodo 2','Me muevo en el espacio','Orientación espacial, desplazamientos y juegos de ubicación.'],
+  ['Periodo 3','Coordino mis movimientos','Equilibrio, coordinación dinámica y manipulación de objetos.'],
+  ['Periodo 4','Juego y comparto','Juegos cooperativos, expresión corporal y hábitos de cuidado.']]},
+ 1:{title:'Grado 1.º',description:'Desarrollo de patrones básicos de movimiento y reconocimiento de posibilidades corporales.',periods:[
+  ['Periodo 1','Esquema corporal','Partes del cuerpo, lateralidad y movimientos globales.'],['Periodo 2','Desplazamientos','Caminar, correr, saltar y cambiar de dirección.'],['Periodo 3','Coordinación','Equilibrio, ritmo y coordinación óculo-manual.'],['Periodo 4','Juegos motores','Juegos de reglas sencillas, cooperación y cuidado corporal.']]},
+ 2:{title:'Grado 2.º',description:'Afianzamiento de habilidades motrices básicas mediante juegos y retos motores.',periods:[
+  ['Periodo 1','Lateralidad','Reconocimiento y aplicación de derecha e izquierda.'],['Periodo 2','Equilibrio','Equilibrio estático y dinámico en diferentes situaciones.'],['Periodo 3','Coordinación','Lanzar, recibir, conducir y combinar movimientos.'],['Periodo 4','Juegos predeportivos','Reglas básicas, participación y trabajo colaborativo.']]},
+ 3:{title:'Grado 3.º',description:'Combinación de habilidades locomotrices, manipulativas y de estabilidad.',periods:[
+  ['Periodo 1','Habilidades básicas','Desplazamientos, saltos y giros.'],['Periodo 2','Control corporal','Equilibrio, postura y orientación espacial.'],['Periodo 3','Manipulación','Lanzamientos, recepciones y conducción de objetos.'],['Periodo 4','Minideportes','Juegos adaptados, reglas y cooperación.']]},
+ 4:{title:'Grado 4.º',description:'Consolidación de la coordinación, las capacidades perceptivo-motrices y el juego colectivo.',periods:[
+  ['Periodo 1','Coordinación motriz','Coordinación general, ritmo y secuencias de movimiento.'],['Periodo 2','Capacidades físicas','Resistencia, fuerza, velocidad y flexibilidad en juegos.'],['Periodo 3','Fundamentos deportivos','Habilidades básicas de deportes individuales y colectivos.'],['Periodo 4','Recreación','Juegos tradicionales, cooperación y uso del tiempo libre.']]},
+ 5:{title:'Grado 5.º',description:'Transición hacia situaciones motrices más complejas y fundamentos de los minideportes.',periods:[
+  ['Periodo 1','Habilidades motrices','Combinación y aplicación de patrones de movimiento.'],['Periodo 2','Capacidades físicas','Desarrollo general de las capacidades físicas básicas.'],['Periodo 3','Minideportes','Fundamentos técnicos y tácticos iniciales.'],['Periodo 4','Juego limpio','Reglas, roles, respeto y convivencia deportiva.']]},
+ 6:{title:'Grado 6.º',description:'Desarrollo de habilidades motrices básicas, conciencia corporal y fundamentos deportivos.',periods:[
+  ['Periodo 1','El calentamiento','Calentamiento corporal, movilidad articular y activación corporal.'],['Periodo 2','Resistencia aeróbica','Test de Navette y reconocimiento de la capacidad aeróbica.'],['Periodo 3','Manipulación motriz','Manipulación aplicada en situaciones motrices.'],['Periodo 4','Iniciación al ajedrez','Generalidades, tablero, piezas y reglas básicas.']]},
+ 7:{title:'Grado 7.º',description:'Fortalecimiento de las capacidades físicas y aplicación de habilidades en deportes colectivos.',periods:[
+  ['Periodo 1','Capacidades físicas básicas','Resistencia, fuerza, velocidad y flexibilidad.'],['Periodo 2','Habilidades deportivas','Aplicación de habilidades motrices en situaciones de juego.'],['Periodo 3','Baloncesto','Manipulación aplicada al deporte: baloncesto.'],['Periodo 4','Juego y evaluación','Integración de habilidades, reglas y trabajo en equipo.']]},
+ 8:{title:'Grado 8.º',description:'Reconocimiento de la condición física, el cuerpo y los fundamentos de diferentes deportes.',periods:[
+  ['Periodo 1','Cuerpo y condición física','Composición corporal y reconocimiento de la frecuencia cardíaca.'],['Periodo 2','Deportes de conjunto','Fundamentos de voleibol y baloncesto.'],['Periodo 3','Baloncesto','Generalidades, fundamentos técnicos y situaciones de juego.'],['Periodo 4','Bádminton','Fundamentos básicos, implementos y situaciones de juego.']]},
+ 9:{title:'Grado 9.º',description:'Acondicionamiento físico, valoración de capacidades y aplicación técnica en deportes.',periods:[
+  ['Periodo 1','Acondicionamiento físico','Principios básicos del entrenamiento y preparación corporal.'],['Periodo 2','Prueba de Illinois','Valoración de agilidad, cambios de dirección y registro de resultados.'],['Periodo 3','Deportes','Fundamentos técnicos y tácticos en situaciones motrices.'],['Periodo 4','Evaluación física','Seguimiento del desempeño y reflexión sobre el progreso.']]},
+ 10:{title:'Grado 10.º',description:'Autonomía en la práctica física, comprensión de la salud y desarrollo de capacidades condicionales.',periods:[
+  ['Periodo 1','Capacidades condicionales','Somatotipo y capacidades físicas condicionales.'],['Periodo 2','Actividad física y salud','Beneficios, hábitos saludables y prevención del sedentarismo.'],['Periodo 3','Entrenamiento','Planificación y práctica responsable de actividad física.'],['Periodo 4','Autocuidado','Seguimiento de hábitos y reflexión sobre el bienestar.']]},
+ 11:{title:'Grado 11.º',description:'Consolidación de hábitos activos y liderazgo en propuestas deportivas y comunitarias.',periods:[
+  ['Periodo 1','Actividad física autónoma','Diseño de rutinas y práctica segura.'],['Periodo 2','Proyección social deportiva','Organización y desarrollo de actividades deportivas para la comunidad.'],['Periodo 3','Gestión deportiva','Planeación, liderazgo, roles y trabajo colaborativo.'],['Periodo 4','Proyecto de vida activa','Promoción de hábitos saludables y evaluación de experiencias.']]}
+};
+const gradeTabs=document.querySelectorAll('.grade-tab');
+function showGrade(key){
+ const item=gradeData[key]; if(!item)return;
+ document.getElementById('gradeTitle').textContent=item.title;
+ document.getElementById('gradeDescription').textContent=item.description;
+ document.getElementById('periodGrid').innerHTML=item.periods.map(p=>`<article class="period"><small>${p[0]}</small><h4>${p[1]}</h4><p>${p[2]}</p></article>`).join('');
+ gradeTabs.forEach(b=>b.classList.toggle('active',b.dataset.grade===String(key)));
+}
+gradeTabs.forEach(b=>b.addEventListener('click',()=>showGrade(b.dataset.grade)));
+
+
+// Código temporal de demostración. No usar como control de acceso seguro en producción.
+const DEMO_ACCESS_CODE='LAC3602026';
+document.getElementById('studentLogin').addEventListener('submit',event=>{
+ event.preventDefault();
+ const name=document.getElementById('studentName').value.trim();
+ const grade=document.getElementById('studentGrade').value;
+ const code=document.getElementById('studentCode').value.trim();
+ if(!name||!grade||code!==DEMO_ACCESS_CODE){document.getElementById('loginError').style.display='block';return;}
+ document.getElementById('loginError').style.display='none';
+ document.getElementById('loginCard').style.display='none';
+ document.getElementById('welcomeTitle').textContent='¡Hola, '+name+'!';
+ document.getElementById('welcomeText').textContent='Ya puedes consultar las actividades disponibles para '+grade+'.';
+ document.getElementById('gradeBadge').textContent='Grado '+grade;
+ document.getElementById('studentDashboard').insertAdjacentHTML('beforeend','<button class="logout-btn" id="logoutStudent" type="button" style="margin-top:14px">Cerrar sesión</button>');
+ document.getElementById('logoutStudent').addEventListener('click',()=>location.reload());
+});
+document.getElementById('openQuiz').addEventListener('click',()=>{
+ document.getElementById('guideBox').classList.remove('show');document.getElementById('quizBox').classList.toggle('show');
+});
+document.getElementById('openGuide').addEventListener('click',()=>{
+ document.getElementById('quizBox').classList.remove('show');document.getElementById('guideBox').classList.toggle('show');
+});
+document.getElementById('quizForm').addEventListener('submit',event=>{
+ event.preventDefault();const d=new FormData(event.target);
+ const score=(d.get('q1')==='b'?1:0)+(d.get('q2')==='a'?1:0)+(d.get('q3')==='b'?1:0);
+ const result=document.getElementById('quizResult');result.style.display='block';
+ result.textContent='Resultado demostrativo: '+score+' de 3 respuestas correctas · Nota aproximada: '+(score/3*5).toFixed(1)+'/5.0. No se envía al docente ni se guarda en una base de datos.';
+});
+
+
+// Panel docente de demostración: almacenamiento local del navegador, no seguro para datos reales.
+const TEACHER_DEMO_PASSWORD='LACdocente360';
+const storeKey='lac360_demo_admin_v1';
+let adminData={assessments:[],questions:[],results:[]};
+try{adminData=JSON.parse(localStorage.getItem(storeKey))||adminData}catch(e){}
+function saveAdmin(){localStorage.setItem(storeKey,JSON.stringify(adminData));renderAdmin()}
+function renderAdmin(){
+ document.getElementById('statAssessments').textContent=adminData.assessments.length;
+ document.getElementById('statQuestions').textContent=adminData.questions.length;
+ document.getElementById('statResults').textContent=adminData.results.length;
+ document.getElementById('assessmentList').innerHTML=adminData.assessments.map((x,i)=>`<div class="admin-row"><div><strong>${escapeAdmin(x.name)}</strong><small>${x.grade} · ${x.period} · ${x.time} min</small></div><button type="button" data-delete-assessment="${i}">Eliminar</button></div>`).join('')||'<p style="font-size:12px;color:var(--muted)">Aún no hay evaluaciones.</p>';
+ document.getElementById('questionList').innerHTML=adminData.questions.map((x,i)=>`<div class="admin-row"><div><strong>${escapeAdmin(x.text)}</strong><small>${x.grade} · Respuesta correcta: ${x.correct}</small></div><button type="button" data-delete-question="${i}">Eliminar</button></div>`).join('')||'<p style="font-size:12px;color:var(--muted)">Aún no hay preguntas.</p>';
+ document.getElementById('resultsList').innerHTML=adminData.results.length?`<table class="admin-table"><thead><tr><th>Estudiante</th><th>Grado</th><th>Evaluación</th><th>Nota</th></tr></thead><tbody>${adminData.results.map(x=>`<tr><td>${escapeAdmin(x.student)}</td><td>${x.grade}</td><td>${escapeAdmin(x.assessment)}</td><td>${x.score.toFixed(1)}</td></tr>`).join('')}</tbody></table>`:'<p style="font-size:12px;color:var(--muted)">Aún no hay resultados registrados.</p>';
+}
+function escapeAdmin(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('teacherEnter').addEventListener('click',()=>{
+ if(document.getElementById('teacherPassword').value!==TEACHER_DEMO_PASSWORD){document.getElementById('adminLoginMsg').style.display='block';return}
+ document.getElementById('adminLoginMsg').style.display='none';document.getElementById('adminLogin').style.display='none';document.getElementById('adminShell').style.display='grid';renderAdmin();
+});
+document.getElementById('adminLogout').addEventListener('click',()=>{document.getElementById('adminShell').style.display='none';document.getElementById('adminLogin').style.display='block';document.getElementById('teacherPassword').value=''});
+document.querySelectorAll('[data-admin]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-admin]').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.admin-section').forEach(x=>x.classList.toggle('active',x.id==='admin-'+b.dataset.admin));
+}));
+document.getElementById('assessmentForm').addEventListener('submit',e=>{
+ e.preventDefault();adminData.assessments.push({name:document.getElementById('assessmentName').value.trim(),grade:document.getElementById('assessmentGrade').value,period:document.getElementById('assessmentPeriod').value,time:Number(document.getElementById('assessmentTime').value)});
+ e.target.reset();document.getElementById('assessmentTime').value=20;saveAdmin();
+});
+document.getElementById('questionForm').addEventListener('submit',e=>{
+ e.preventDefault();adminData.questions.push({text:document.getElementById('questionText').value.trim(),a:document.getElementById('optionA').value.trim(),b:document.getElementById('optionB').value.trim(),c:document.getElementById('optionC').value.trim(),d:document.getElementById('optionD').value.trim(),correct:document.getElementById('correctOption').value,grade:document.getElementById('questionGrade').value});
+ e.target.reset();saveAdmin();
+});
+document.getElementById('resultForm').addEventListener('submit',e=>{
+ e.preventDefault();adminData.results.push({student:document.getElementById('resultStudent').value.trim(),grade:document.getElementById('resultGrade').value,assessment:document.getElementById('resultAssessment').value.trim(),score:Number(document.getElementById('resultScore').value)});
+ e.target.reset();saveAdmin();
+});
+document.getElementById('adminShell').addEventListener('click',e=>{
+ const a=e.target.closest('[data-delete-assessment]'),q=e.target.closest('[data-delete-question]');
+ if(a){adminData.assessments.splice(Number(a.dataset.deleteAssessment),1);saveAdmin()}
+ if(q){adminData.questions.splice(Number(q.dataset.deleteQuestion),1);saveAdmin()}
+});
+document.getElementById('exportResults').addEventListener('click',()=>{
+ const rows=[['Estudiante','Grado','Evaluacion','Nota'],...adminData.results.map(x=>[x.student,x.grade,x.assessment,x.score.toFixed(1)])];
+ const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='resultados_LAC360.csv';a.click();URL.revokeObjectURL(url);
+});
+renderAdmin();
+
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();const data=new FormData(e.target);
+ const subject=encodeURIComponent('Consulta desde LAC 360º');
+ const body=encodeURIComponent(`Nombre: ${data.get('nombre')}\nCorreo: ${data.get('correo')}\n\n${data.get('mensaje')}`);
+ // Reemplaza el correo de destino por el correo institucional o docente antes de publicar.
+ window.location.href=`mailto:correo@ejemplo.com?subject=${subject}&body=${body}`;
+ document.getElementById('formNote').textContent='Se abrió tu aplicación de correo. Recuerda reemplazar correo@ejemplo.com por tu dirección de contacto.';
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  LAC 360° - Integración Supabase preparada.
+  La conexión no se activa hasta ingresar Project URL + publishable/anon key.
+  Seguridad: habilitar RLS y políticas; no usar service_role en el navegador.
+*/
+const LAC_SUPABASE_CONFIG_KEY='lac360_supabase_public_config_v1';
+const LAC_SUPABASE_DEFAULT_CONFIG={url:'https://edpeomqhteytbapvdao.supabase.co',key:'sb_publishable_aPaNDFyV8-7IR3e-iD878g_6LhwDbkK'};
+let lacSupabase=null;
+function getLacBackendConfig(){
+ try{return {...LAC_SUPABASE_DEFAULT_CONFIG,...JSON.parse(localStorage.getItem(LAC_SUPABASE_CONFIG_KEY)||'{}')}}catch(e){return LAC_SUPABASE_DEFAULT_CONFIG}
+}
+function setBackendMessage(message,ok=false){
+ const status=document.getElementById('backendStatusText');
+ const help=document.getElementById('backendHelp');
+ if(status)status.textContent=message;
+ if(help)help.textContent=ok?'Conexión verificada. Falta configurar las tablas y las políticas RLS para habilitar el uso real.':message;
+}
+function initLacSupabase(){
+ const cfg=getLacBackendConfig();
+ const u=document.getElementById('supabaseUrl'),k=document.getElementById('supabaseAnonKey');
+ if(u&&cfg.url)u.value=cfg.url;
+ if(k&&cfg.key)k.value=cfg.key;
+ if(cfg.url&&cfg.key&&window.supabase?.createClient){
+  lacSupabase=window.supabase.createClient(cfg.url,cfg.key);
+  setBackendMessage('Configuración cargada. Pulsa “Probar conexión” para verificar el acceso al proyecto.');
+ }
+}
+document.getElementById('saveBackendConfig')?.addEventListener('click',()=>{
+ const url=document.getElementById('supabaseUrl').value.trim().replace(/\/+$/,'');
+ const key=document.getElementById('supabaseAnonKey').value.trim();
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key){
+  setBackendMessage('Verifica la URL del proyecto y pega la clave pública anon/publishable.');return;
+ }
+ localStorage.setItem(LAC_SUPABASE_CONFIG_KEY,JSON.stringify({url,key}));
+ lacSupabase=window.supabase?.createClient(url,key)||null;
+ setBackendMessage('Configuración guardada en este navegador. Ahora prueba la conexión.');
+});
+document.getElementById('testBackend')?.addEventListener('click',async()=>{
+ if(!lacSupabase){setBackendMessage('Primero guarda una URL y una clave pública válidas.');return;}
+ setBackendMessage('Probando conexión con Supabase…');
+ try{
+  const {error}=await lacSupabase.from('lac360_assessments').select('id').limit(1);
+  if(error){
+   setBackendMessage('Supabase respondió, pero no se pudo consultar lac360_assessments: '+error.message);return;
+  }
+  setBackendMessage('Conexión con Supabase verificada y tabla lac360_assessments encontrada. La sincronización de evaluaciones, preguntas y resultados aún requiere implementar autenticación docente y operaciones seguras; los registros actuales siguen guardándose localmente.',true);
+ }catch(err){setBackendMessage('No fue posible conectar: '+(err.message||'error de red'));}
+});
+initLacSupabase();
+</script>
+
+</body>
+</html>
